@@ -26,7 +26,7 @@ test("production server renders all portfolio routes in both languages", { timeo
   assert.ok(origin, log);
   const routes = [
     ["/", "我擅长有限元仿真", "I specialise in FEA"],
-    ["/projects/finite-elements", "SPACE GASS 有限元建模", "SPACE GASS Finite Element Models"],
+    ["/projects/finite-elements", "MIDAS Civil 桥梁模型", "MIDAS Civil Bridge Models"],
     ["/projects/structural-dynamics", "多自由度系统响应分析", "Multi-degree-of-freedom System Response"],
     ["/projects/management", "工程项目工作流工具", "Engineering Project Workflow Tools"],
     ["/projects/inspection", "结构巡检建模与缺陷标注", "Structural Inspection Modelling and Defect Mapping"],
@@ -41,7 +41,25 @@ test("production server renders all portfolio routes in both languages", { timeo
         for (const section of ["home", "work", "about", "resume", "contact"]) assert.ok(html.includes('id="' + section + '"'));
         assert.match(html, /og\.png/);
       }
+      if (path === "/projects/finite-elements") {
+        assert.match(html, /id="midas-civil"[\s\S]*?\/models\/midas\/nujiang-bridge-completed\.glb[\s\S]*?\/models\/midas\/nujiang-bridge-max-cantilever\.glb[\s\S]*?<\/section>/);
+        assert.doesNotMatch(html, /nujiang-bridge-arch-closure\.glb/);
+        assert.match(html, /aria-labelledby="spacegass-title"[\s\S]*?\/models\/spacegass\/steel-frame-and-hopper\.glb[\s\S]*?<\/section>/);
+      }
     }
   }
   for (const asset of ["/favicon.svg", "/og.png"]) assert.equal((await fetch(origin + asset)).status, 200);
+  for (const asset of [
+    "/models/midas/nujiang-bridge-completed.glb",
+    "/models/midas/nujiang-bridge-max-cantilever.glb",
+    "/models/spacegass/steel-frame-and-hopper.glb",
+    "/models/spacegass/steel-frame-structure.glb",
+    "/models/spacegass/transfer-chute.glb",
+  ]) {
+    const response = await fetch(origin + asset);
+    assert.equal(response.status, 200, asset);
+    const model = Buffer.from(await response.arrayBuffer());
+    assert.equal(model.toString("ascii", 0, 4), "glTF", asset);
+    assert.equal(model.readUInt32LE(8), model.length, asset);
+  }
 });

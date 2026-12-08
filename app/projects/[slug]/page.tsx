@@ -1,18 +1,29 @@
-import SpaceGassGallery from "../SpaceGassGallery";
+import ModelGallery from "../ModelGallery";
 import { notFound } from "next/navigation";
 import { EngineeringVisual } from "../EngineeringVisual";
+
+const spaceGassModels = [
+  ["/models/spacegass/steel-frame-and-hopper.glb", "钢框架与料斗组合结构", "Steel Frame and Hopper"],
+  ["/models/spacegass/steel-frame-structure.glb", "钢框架结构", "Steel Frame Structure"],
+  ["/models/spacegass/transfer-chute.glb", "转运溜槽", "Transfer Chute"],
+] as const;
+
+const midasModels = [
+  ["/models/midas/nujiang-bridge-completed.glb", "怒江大桥 · 成桥", "Nujiang Bridge · Completed"],
+  ["/models/midas/nujiang-bridge-max-cantilever.glb", "怒江大桥 · 最大悬臂阶段", "Nujiang Bridge · Maximum Cantilever Stage"],
+] as const;
 
 const cases = {
   "finite-elements": {
     visual: "field",
     zh: {
-      title: "SPACE GASS 有限元建模",
-      intro: "钢结构、料斗与溜槽等工程模型，可旋转和缩放查看构件细节。",
+      title: "有限元建模",
+      intro: "旋转、缩放或全屏查看桥梁与钢结构模型。",
       sections: [],
     },
     en: {
-      title: "SPACE GASS Finite Element Models",
-      intro: "Explore steel frames, hoppers and chutes. Rotate and zoom to inspect the structural members.",
+      title: "Finite Element Models",
+      intro: "Rotate, zoom or expand the bridge and steel structure models to inspect their details.",
       sections: [],
     },
   },
@@ -65,7 +76,16 @@ export default async function EngineeringCase(props: Props) {
       </header>
       <h1>{text.title}</h1>
       <p className="case-intro">{text.intro}</p>
-      {slug === "finite-elements" ? <SpaceGassGallery english={english} /> : <div className="case-tool">
+      {slug === "finite-elements" ? <>
+        <section className="model-section" id="midas-civil" aria-labelledby="midas-title">
+          <h2 id="midas-title">{english ? "MIDAS Civil Bridge Models" : "MIDAS Civil 桥梁模型"}</h2>
+          <ModelGallery english={english} models={midasModels} cameraOrbit="12deg 78deg 64%" />
+        </section>
+        <section className="model-section" aria-labelledby="spacegass-title">
+          <h2 id="spacegass-title">{english ? "SPACE GASS Steel Structure Models" : "SPACE GASS 钢结构模型"}</h2>
+          <ModelGallery english={english} models={spaceGassModels} />
+        </section>
+      </> : <div className="case-tool">
         <div>{text.sections.map(([title, body]) => (
           <section key={title}><h2>{title}</h2><p>{body}</p></section>
         ))}</div>

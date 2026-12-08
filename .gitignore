@@ -42,6 +42,14 @@ yarn-error.log*
 # Generated TypeScript cache
 *.tsbuildinfo
 
-# Local SPACE GASS sources and preview assets
+# Local model sources and preview assets
 /DXF/
-/public/models/spacegass/
+*.dxf
+*.mcb
+/public/models/spacegass/*
+!/public/models/spacegass/steel-frame-and-hopper.glb
+!/public/models/spacegass/steel-frame-structure.glb
+!/public/models/spacegass/transfer-chute.glb
+/public/models/midas/*
+!/public/models/midas/nujiang-bridge-completed.glb
+!/public/models/midas/nujiang-bridge-max-cantilever.glb

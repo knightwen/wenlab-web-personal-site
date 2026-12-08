@@ -259,8 +259,21 @@ footer { border-top: 1px solid var(--line); }
 .inspection-example + .case-tool section { margin-top: 0; }
 @media (max-width: 650px) { .inspection-example { grid-template-columns: 1fr; } }
 
+.model-section + .model-section { margin-top: 42px; }
+.model-section h2 { margin: 0 0 16px; }
+#midas-civil .model-gallery { max-width: 1098px; margin-inline: auto; grid-template-columns: min(100%, 540px); justify-content: center; }
+@media (min-width: 700px) {
+  #midas-civil .model-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#midas-civil .model-stage:not(.model-stage-expanded) model-viewer { height: auto; aspect-ratio: 16 / 9; }
+#midas-civil figure:has(.model-stage-expanded) figcaption { margin-top: 56.25%; }
 .model-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 18px; }
 .model-gallery figure { margin: 0; min-width: 0; }
+.model-stage { position: relative; }
+.model-expand { position: absolute; top: 10px; right: 10px; padding: 7px 12px; color: #fff; background: #141b22; border: 1px solid #657381; border-radius: 6px; cursor: pointer; }
+.model-stage.model-stage-expanded { position: fixed; inset: 0; z-index: 1000; background: #141b22; }
+.model-gallery figure:has(.model-stage-expanded) figcaption { margin-top: 250px; }
+.model-gallery .model-stage-expanded model-viewer { height: 100%; border: 0; border-radius: 0; }
 .model-gallery model-viewer { display: block; width: 100%; height: 250px; background: radial-gradient(ellipse at center, #26323c, #141b22); border: 1px solid var(--line); border-radius: 10px; --poster-color: transparent; }
 .model-gallery figcaption { display: grid; gap: 2px; padding: 10px 2px 0; }
 .model-gallery figcaption span { color: var(--muted); font-size: 12px; }
