@@ -455,6 +455,30 @@ section[id] {
   border-bottom: 1px solid var(--line);
   container-type: inline-size;
 }
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.credentials > div { padding-inline: 16px; }
+.credentials > div + div { border-left: 1px solid var(--line); }
+.credentials dt {
+  font: 500 12px/1.5 var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #96beff;
+}
+.credentials dd { margin-top: 8px; font-weight: 550; line-height: 1.4; }
+.credentials span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); font-weight: 400; }
+@media (max-width: 760px) {
+  .credentials { grid-template-columns: 1fr; text-align: left; gap: 18px; }
+  .credentials > div { display: grid; grid-template-columns: 32% 1fr; padding: 0; gap: 8px; }
+  .credentials > div + div { border-left: 0; }
+  .credentials dt { padding-top: 2px; font-size: 11px; }
+  .credentials dd { margin: 0; font-size: 15px; }
+}
 .identity {
   font-size: 15px;
   color: var(--muted);

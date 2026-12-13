@@ -212,7 +212,9 @@ export function localPresentation(
             ),
           )
         : projects,
-    sections: sectionIds.filter((section) => section !== "exploration"),
+    sections: profile === "careers"
+      ? ["hero", "about", "work", "resume", "publications", "contact"]
+      : [...sectionIds],
     title:
       profile === "careers"
         ? locale === "zh"

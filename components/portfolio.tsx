@@ -37,9 +37,9 @@ function Header({
   profile?: string;
   sections: SectionId[];
 }) {
-  const nav = navigation.filter(
-    ([id]) => id === "home" || sections.some((key) => key === id),
-  );
+  const nav = [navigation[0], ...sections.flatMap((key) =>
+    navigation.filter(([id]) => id === key),
+  )];
   const [active, setActive] = useState<string>("home");
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -227,7 +227,7 @@ export function Portfolio({
               <section key={section} className="hero shell">
                 <p className="identity">
                   <strong>{en ? "Wen Zhou" : "周文"}</strong> ·{" "}
-                  {en
+                  {sections.includes("credentials") ? (en ? "Perth, Western Australia" : "西澳大利亚 · 珀斯") : en
                     ? "PhD in Civil Engineering, Curtin University"
                     : "科廷大学土木工程博士"}
                 </p>
@@ -253,6 +253,24 @@ export function Portfolio({
                   )}
                 </div>
               </section>
+            );
+
+          case "credentials":
+            return (
+              <dl key={section} className="shell credentials" aria-label={en ? "Professional background" : "专业背景"}>
+                <div>
+                  <dt>{en ? "Engineering" : "工程实践"}</dt>
+                  <dd>{en ? "Graduate Structural Engineer" : "结构工程师"}<span>WML</span></dd>
+                </div>
+                <div>
+                  <dt>{en ? "Research" : "科研工作"}</dt>
+                  <dd>{en ? "Research Assistant" : "研究助理"}<span>{en ? "Curtin University" : "科廷大学"}</span></dd>
+                </div>
+                <div>
+                  <dt>{en ? "Education" : "教育背景"}</dt>
+                  <dd>{en ? "PhD in Civil Engineering" : "土木工程博士"}<span>{en ? "Curtin University" : "科廷大学"}</span></dd>
+                </div>
+              </dl>
             );
 
           case "work":

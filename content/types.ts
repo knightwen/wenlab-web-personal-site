@@ -4,7 +4,7 @@ export const locales = ["en", "zh"] as const;
 export type Locale = (typeof locales)[number];
 export const isLocale = (value: string): value is Locale => locales.some((locale) => locale === value);
 
-export const sectionIds = ["hero", "work", "exploration", "about", "publications", "resume", "contact"] as const;
+export const sectionIds = ["hero", "credentials", "work", "about", "resume", "publications", "contact"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 type Widen<T> = T extends string ? string : T extends readonly unknown[]
