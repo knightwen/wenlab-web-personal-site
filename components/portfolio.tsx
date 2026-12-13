@@ -14,7 +14,7 @@ export function Portfolio({ locale, profile, data }: { locale: Locale; profile?:
     hero: <Hero t={home} sections={sections} />,
     work: <Work t={home} projects={projects} locale={locale} profile={profile} />,
     exploration: <Explore t={home} />,
-    about: <About t={home} />,
+    about: <About t={home} locale={locale} />,
     resume: <Resume t={home} locale={locale} />,
     contact: <Contact t={home} />,
   };
@@ -29,7 +29,7 @@ export function Portfolio({ locale, profile, data }: { locale: Locale; profile?:
       <footer>
         <div className="shell footer-row">
           <div><strong>Wen Zhou</strong><span>{home.footer}</span></div>
-          <span>© 2026 · Adelaide, Australia</span>
+          <span>© 2026 · Perth, Western Australia</span>
         </div>
       </footer>
     </>

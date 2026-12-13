@@ -33,12 +33,14 @@ const editableFields = [
   "headline", "intro", "workTitle", "workIntro", "exploreTitle", "exploreText",
   "aboutTitle", "resumeTitle", "resumeNote", "contactTitle", "contactText", "contactButton",
 ] as const;
+type CvEntry = { label: string; datesZh?: string; title: Bilingual; description: Bilingual };
 type Settings = Partial<Record<(typeof editableFields)[number], Bilingual>> & {
   defaultProfile?: string;
   aboutParagraphs?: Bilingual;
   resumeUrl?: string;
   contactUrl?: string;
-  journey?: { label: string; title: Bilingual; description: Bilingual }[];
+  journey?: CvEntry[];
+  education?: CvEntry[];
 };
 export type SiteData = {
   settings: Settings | null;
@@ -87,8 +89,11 @@ function homepage(locale: Locale, settings: Settings | null): HomeCopy {
   home.resumeUrl = settings.resumeUrl ?? personalLinks.resumeUrl;
   home.contactUrl = settings.contactUrl ?? personalLinks.contactUrl;
   home.aboutBody = settings.aboutParagraphs?.[locale]?.split(/\n\s*\n/) ?? home.aboutBody;
-  home.journey = settings.journey?.flatMap(({ label, title, description }) =>
-    title?.[locale] && description?.[locale] ? [[label, title[locale], description[locale]]] : []) ?? home.journey;
+  for (const field of ["journey", "education"] as const) {
+    home[field] = settings[field]?.flatMap(({ label, datesZh, title, description }) =>
+      title?.[locale] && description?.[locale]
+        ? [[locale === "zh" && datesZh ? datesZh : label, title[locale], description[locale]]] : []) ?? home[field];
+  }
   return home;
 }
 

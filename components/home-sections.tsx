@@ -63,7 +63,7 @@ export function Explore({ t }: { t: HomeCopy }) {
   );
 }
 
-export function About({ t }: { t: HomeCopy }) {
+export function About({ t, locale }: { t: HomeCopy; locale: Locale }) {
   return (
     <section className="section shell" id="about" aria-labelledby="about-heading">
         <div className="about-grid">
@@ -72,14 +72,17 @@ export function About({ t }: { t: HomeCopy }) {
             <h2 id="about-heading">{t.aboutTitle}</h2>
             {t.aboutBody.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          <div>
+          <h3 className="cv-heading">{locale === "zh" ? "工程与研究经历" : "Engineering & research"}</h3>
           <ol className="journey-list">
             {t.journey.map(([label, title, description], index) => (
-              <li key={label}>
+              <li key={title}>
                 <span className="journey-number">0{index + 1}</span>
                 <div><small>{label}</small><h3>{title}</h3><p>{description}</p></div>
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </section>
   );
@@ -88,6 +91,12 @@ export function About({ t }: { t: HomeCopy }) {
 export function Resume({ t, locale }: { t: HomeCopy; locale: Locale }) {
   return (
     <section className="section shell" id="resume" aria-labelledby="resume-heading">
+        <h2 className="cv-heading">{locale === "zh" ? "教育背景" : "Education"}</h2>
+        <ol className="education-list">
+          {t.education.map(([dates, degree, detail]) => (
+            <li key={degree}><small>{dates}</small><div><h3>{degree}</h3><p>{detail}</p></div></li>
+          ))}
+        </ol>
         <div className="resume-panel">
           <div className="resume-top">
             <div><p className="eyebrow mech-text">{t.resumeEyebrow}</p><h2 id="resume-heading">{t.resumeTitle}</h2></div>

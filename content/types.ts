@@ -10,9 +10,10 @@ export type SectionId = (typeof sectionIds)[number];
 type Widen<T> = T extends string ? string : T extends readonly unknown[]
   ? { [K in keyof T]: Widen<T[K]> } : T;
 
-type LocalCopy = Omit<typeof copy.en, "projects" | "aboutBody" | "journey">;
+type LocalCopy = Omit<typeof copy.en, "projects" | "aboutBody" | "journey" | "education">;
 export type HomeCopy = { -readonly [K in keyof LocalCopy]: Widen<LocalCopy[K]> } & {
   aboutBody: readonly string[];
+  education: readonly (readonly [string, string, string])[];
   journey: readonly (readonly [string, string, string])[];
   resumeUrl?: string;
   contactUrl?: string;

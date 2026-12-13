@@ -38,14 +38,15 @@ const site = defineType({
       description: "Select the profile shown at /en and /zh. Other profiles keep their own URLs.",
     }),
     ...localFields.map(([name, title, type]) => defineField({ name, title, type })),
-    defineField({
-      name: "journey", title: "Experience timeline", type: "array",
+    ...(["journey", "education"] as const).map((name) => defineField({
+      name, title: name === "journey" ? "Experience timeline" : "Education", type: "array",
       of: [defineArrayMember({ type: "object", fields: [
-        defineField({ name: "label", type: "string", validation: (r) => r.required() }),
+        defineField({ name: "label", title: "Dates (English)", type: "string", validation: (r) => r.required() }),
+        defineField({ name: "datesZh", title: "Dates (中文)", type: "string" }),
         defineField({ name: "title", type: "bilingual", validation: (r) => r.required() }),
         defineField({ name: "description", type: "bilingualText", validation: (r) => r.required() }),
       ], preview: { select: { title: "title.en", subtitle: "label" } } })],
-    }),
+    })),
     defineField({ name: "resume", title: "Public résumé PDF", type: "file", options: { accept: "application/pdf" } }),
     defineField({
       name: "contactUrl", title: "Public contact link", type: "url",

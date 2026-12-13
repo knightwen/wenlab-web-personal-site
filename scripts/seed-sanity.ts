@@ -1,3 +1,4 @@
+import { copy } from "../content/copy";
 import { createClient } from "@sanity/client";
 import { localProjects, localPresentation } from "../content/local";
 import { apiVersion, dataset, projectId } from "../sanity/env";
@@ -51,8 +52,17 @@ for (const slug of ["full", "careers"]) {
     sections: profile.sections.map((section) => ({ _key: section, _type: "homepageSection", section, hidden: false })),
   });
 }
+function entries(field: "journey" | "education") {
+  return copy.en[field].map(([label, title, description], index) => {
+    const [datesZh, titleZh, descriptionZh] = copy.zh[field][index];
+    return { _key: field + index, _type: "object", label, datesZh,
+      title: bilingual(title, titleZh), description: bilingual(description, descriptionZh) };
+  });
+}
 documents.push({
   _id: "portfolioSettings",
+  journey: entries("journey"),
+  education: entries("education"),
   _type: "portfolioSettings",
   label: "Homepage",
   defaultProfile: reference("profile-full"),
