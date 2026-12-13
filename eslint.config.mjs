@@ -23,11 +23,14 @@ const eslintConfig = defineConfig([
   jsxA11y.flatConfigs.recommended,
   next.configs["core-web-vitals"],
   {
+    files: ["components/model-scene.tsx"],
+    rules: { "react/no-unknown-property": ["error", { ignore: ["object", "position", "intensity"] }] },
+  },
+  {
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
-        ...globals.serviceworker,
       },
     },
     settings: {

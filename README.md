@@ -1,34 +1,42 @@
-# Personal Website
+# Wen Zhou 个人作品站
 
-本项目承接「讨论个人网站架构」任务中的需求、架构讨论和后续工作。
-
-- [项目上下文与待办](docs/project-context.md)
-- [可读取的历史对话正文](docs/imported-conversation.md)
-
-已迁入原网站源码、静态资源、锁定依赖和 Sites 构建配置。GitHub 仓库：https://github.com/knightwen/personal_website 。本次源码迁移不重新部署线上网站。
+标准 Next.js App Router、React 和 TypeScript。首页保留单页锚点，工程案例有独立地址。
 
 ## 本地运行
 
-需要 Node.js 22.13 或以上版本。
+需要 Node.js 22.13 或以上。
 
 ```sh
 npm ci
 npm run dev
+npm run lint
+npm test
 ```
 
-生产构建：`npm run build`。构建并运行服务端页面检查：`npm test`。
+| 地址 | 用途 |
+| --- | --- |
+| `/` | 首次进入英文版，之后记住手动选择 |
+| `/en`、`/zh` | 双语首页 |
+| `/en/careers`、`/zh/careers` | 可放在简历里的求职精选 |
+| `/en/full`、`/zh/full` | 完整展示 |
+| `/en/projects/nujiang-bridge` | 桥梁案例和三阶段 GLB 查看器 |
+| `/studio` | 内容管理 |
 
-## 实现与目录
+## Sanity 配置
 
-当前为 React 19 + TypeScript + Vinext（Next.js 兼容路由）项目，使用 Vite 和 Cloudflare Worker 构建链。不是直接使用标准 Next.js CLI 的项目。
+当前项目使用 Sanity 项目 06h1f6x0 和 production 数据集。缺少项目 ID 时使用内置内容。
 
-- `app/page.tsx`：单页个人作品站及中英文即时切换。
-- `app/globals.css`：响应式样式。
-- `app/layout.tsx`：布局、字体和页面分享信息。
-- `public/`：图标和社交分享图片。
-- `build/`、`worker/`、`.openai/hosting.json`：原 Sites 构建与部署关联配置。
-- `docs/`：架构讨论、上下文及原 starter 说明。
+1. 创建 Sanity 项目及公开数据集。复制 `.env.example` 为 `.env.local`，填写项目 ID 和数据集。
+2. 在 Sanity 管理端将本地站点和 Vercel 域名添加为允许带凭据的 CORS 来源。为草稿预览配置服务端 Viewer token `SANITY_API_READ_TOKEN`。
+3. 如需导入现有项目，临时在本地环境设置有写权限的 `SANITY_SEED_TOKEN`，运行 `npm run cms:seed`。命令会创建缺失的项目和展示方案，已有文档会保留。种子写入直接创建已发布文档，运行前确认内容可公开。完成后撤销临时 token。
+4. 登录 `/studio`，编辑 **Homepage Settings**、**Display Profile** 和 **Project**。在 Display Profile 里拖动项目卡片与区块，或隐藏区块。Homepage Settings 可切换默认展示。使用 Presentation 标签打开对应网页预览草稿，再发布。发布后的访客页面每分钟按访问重新验证缓存。
 
-当前联系方式、简历下载与部分案例仍为占位内容；完整语言路由与交互式 3D 查看器属于后续计划。
+选卡只影响展示。未选中的已发布项目可能仍可通过直达链接访问。原始 DXF 保存在本地 `DXF/`，网站在 `public/models/` 使用导出的 GLB。
 
-未纳入 Git：依赖目录、构建产物、缓存、环境变量文件及原仓库 Git 历史。原目录保留不变。
+## Vercel
+
+导入 GitHub 仓库，选择 Next.js 预设。可在 Vercel 环境变量中填写 CMS 配置，并用 `SITE_URL` 指定正式站点的协议和域名。Vercel 未连接时可用 `npm run build` 和 `npm start` 验证生产产物。
+
+部署前确认项目、媒体和工程模型允许公开。本地草稿预览使用 .env.local 中的只读令牌。
+
+[历史背景与决策](docs/project-context.md)
