@@ -14,6 +14,7 @@
     "cms:seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed-sanity.ts"
   },
   "dependencies": {
+    "@google/model-viewer": "4.4.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@sanity/client": "8.18.0",
@@ -24,7 +25,7 @@
     "react-dom": "19.3.1",
     "sanity": "7.0.0",
     "styled-components": "6.7.0",
-    "three": "0.187.0"
+    "three": "0.183.2"
   },
   "devDependencies": {
     "@eslint/js": "9.39.4",

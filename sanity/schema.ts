@@ -44,7 +44,7 @@ const site = defineType({
         defineField({ name: "label", title: "Dates (English)", type: "string", validation: (r) => r.required() }),
         defineField({ name: "datesZh", title: "Dates (中文)", type: "string" }),
         defineField({ name: "title", type: "bilingual", validation: (r) => r.required() }),
-        defineField({ name: "description", type: "bilingualText", validation: (r) => r.required() }),
+        defineField({ name: "description", type: "bilingualText" }),
       ], preview: { select: { title: "title.en", subtitle: "label" } } })],
     })),
     defineField({ name: "resume", title: "Public résumé PDF", type: "file", options: { accept: "application/pdf" } }),
@@ -118,6 +118,7 @@ const project = defineType({
       name: "models", title: "3D model stages", type: "array",
       of: [defineArrayMember({ name: "stage", type: "object", fields: [
         defineField({ name: "name", type: "bilingual", validation: (r) => r.required() }),
+        defineField({ name: "group", title: "FEA gallery", type: "string", options: { list: ["bridge", "steel"] } }),
         defineField({ name: "note", type: "bilingualText" }),
         defineField({ name: "cover", type: "image" }),
         defineField({

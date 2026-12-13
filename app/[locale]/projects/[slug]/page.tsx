@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import Inspection from "@/components/inspection";
 import Management from "@/components/management";
-import { SiteHeader } from "@/components/site-header";
+import { CaseContent } from "@/components/case-content";
 import { ModelViewer } from "@/components/model-viewer";
-import { caseLinks } from "@/components/portfolio";
+import { detailPath, landingPath } from "@/content/types";
 import { pageMetadata } from "@/content/metadata";
 import { readPresentation, readProject } from "@/content/read";
 import { isLocale, isSlug } from "@/content/types";
@@ -25,26 +25,20 @@ export default async function Page({ params, searchParams }: PageProps<"/[locale
   const { view } = await searchParams;
   const candidate = typeof view === "string" && isSlug(view) ? view : undefined;
   const profile = candidate && await readPresentation(locale, candidate) ? candidate : undefined;
-  const { backHref, languageHref } = caseLinks(locale, item.id, profile);
+  const backHref = landingPath(locale,profile) + "#work";
+  const languageHref = detailPath(locale === "en" ? "zh" : "en", item.id, profile);
   const back = locale === "zh" ? "返回项目" : "Back to projects";
 
   return (
     <>
-      <SiteHeader locale={locale} homeHref={backHref.split("#")[0]} languageHref={languageHref} links={[[back, backHref]]} />
       <main className="shell case-page">
-        <a className="case-back" href={backHref}>← {back}</a>
-        <header>
-          <p className="eyebrow">{item.type}</p>
-          <h1>{item.title}</h1>
-          <p className="case-intro">{item.description}</p>
-        </header>
-        {item.models?.length ? <ModelViewer stages={item.models} locale={locale} cover={item.cover} /> : null}
-        {item.caseText && item.caseText !== item.description && <div className="case-notes">{item.caseText.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+        <header className="case-nav"><a href={backHref}>← {back}</a><a href={languageHref}>{locale === "en" ? "中文" : "English"}</a></header>
+        <h1>{item.title}</h1>
+        <p className="case-intro">{item.caseText || item.description}</p>
+        <CaseContent slug={item.id} locale={locale} profile={profile} models={item.models} />
+        {item.id !== "finite-elements" && item.models?.length ? <ModelViewer stages={item.models} locale={locale} cover={item.cover} /> : null}
         {item.id === "inspection" && <Inspection english={locale === "en"} />}
         {item.id === "management" && <Management english={locale === "en"} />}
-        {item.id === "finite-elements" && <div className="model-controls">
-          {["nujiang-bridge", "industrial-steelwork"].map((id, i) => <a key={id} className="button button-secondary" href={`/${locale}/projects/${id}${profile ? "?view=" + profile : ""}`}>{(locale === "zh" ? ["怒江大桥", "工业钢结构"] : ["Nujiang Bridge", "Industrial steelwork"])[i]} →</a>)}
-        </div>}
       </main>
     </>
   );

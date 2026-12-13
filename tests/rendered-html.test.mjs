@@ -64,8 +64,8 @@ test("root defaults to English and honors stored and explicit language choices",
 
 test("both homepages render on the server with anchors, logo and language metadata", async () => {
   for (const [locale, language, heading] of [
-    ["en", "en", /I use computation, simulation and software/],
-    ["zh", "zh-CN", /我用计算、仿真与软件/],
+    ["en", "en", /I specialise in finite element analysis/],
+    ["zh", "zh-CN", /我专注于有限元仿真/],
   ]) {
     const page = await html("/" + locale);
     assert.match(page, new RegExp(`<html lang="${language}"`));
@@ -84,14 +84,14 @@ test("career selection is distinct and links back to the same profile from its c
   const full = await html("/en/full");
   const careers = await html("/en/careers");
   const visibleCards = (page) => [...page.matchAll(/<article class="project-card/g)].length;
-  assert.equal(visibleCards(full), 7);
+  assert.equal(visibleCards(full), 6);
   assert.equal(visibleCards(careers), 3);
   assert.match(careers, /\/zh\/careers/);
-  assert.match(careers, /\/en\/projects\/nujiang-bridge\?view=careers/);
+  assert.match(careers, /\/en\/projects\/finite-elements\?view=careers/);
   assert.doesNotMatch(careers, /id="exploration"/);
-  const casePage = await html("/en/projects/nujiang-bridge?view=careers");
+  const casePage = await html("/en/projects/finite-elements?view=careers");
   assert.match(casePage, /href="\/en\/careers#work"/);
-  assert.match(casePage, /href="\/zh\/projects\/nujiang-bridge\?view=careers"/);
+  assert.match(casePage, /href="\/zh\/projects\/finite-elements\?view=careers"/);
 });
 
 test("the bridge case exposes three stages without starting GLB downloads", async () => {
