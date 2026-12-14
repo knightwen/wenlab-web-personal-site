@@ -1,0 +1,28 @@
+{
+  "papers": [
+    {
+      "title": "Inerter-enhanced locally resonant metamaterial for seismic-induced vibration control",
+      "journal": "Engineering Structures 370, 123932 (2027)",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YqtkqugAAAAJ&citation_for_view=YqtkqugAAAAJ:5icHVeHT4IsC"
+    },
+    {
+      "title": "Influence of structural eccentricity on the bandgap characteristics of frame structures with locally resonant meta-basement",
+      "journal": "Engineering Structures 346, 121588 (2026)",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YqtkqugAAAAJ&citation_for_view=YqtkqugAAAAJ:yqoGN6RLRZoC"
+    },
+    {
+      "title": "Bandgap characteristics of a hybrid multi-resonator elastic metamaterial with negative stiffness mechanism and its application to mitigate seismic response of building structures",
+      "journal": "Thin-Walled Structures 202, 112079 (2024)",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YqtkqugAAAAJ&citation_for_view=YqtkqugAAAAJ:FPJr55Dyh1AC"
+    },
+    {
+      "title": "Development of locally resonant meta-basement for seismic induced vibration control of high-rise buildings",
+      "journal": "Engineering Structures 275, 115229 (2023)",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=YqtkqugAAAAJ&citation_for_view=YqtkqugAAAAJ:EkHepimYqZsC"
+    }
+  ],
+  "wml": {
+    "en": "I build the initial finite element models for most projects. Senior engineers review and refine them.\nI developed WML Projects Summary, a Python pipeline that organises historical records, archives files and maps project locations in Google Earth. I also track current projects and develop scheduling tools for the department.\nI prepare calculation sheets and inspection reports and develop tools to automate recurring tasks.",
+    "zh": "负责大部分项目的初步有限元建模，由资深工程师校核并完善模型。\n开发 WML Projects Summary，用 Python 自动整理历史项目记录、归档文件并在 Google Earth 中展示项目位置。同时跟踪部门在建项目进度，开发排班工具。\n编制和整理计算书与现场检查报告，开发工具自动处理重复性工作。"
+  }
+}

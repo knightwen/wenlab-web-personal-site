@@ -213,7 +213,7 @@ export function localPresentation(
           )
         : projects,
     sections: profile === "careers"
-      ? ["hero", "about", "work", "resume", "publications", "contact"]
+      ? ["hero", "work", "resume", "about", "contact"]
       : [...sectionIds],
     title:
       profile === "careers"

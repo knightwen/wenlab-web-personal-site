@@ -1068,3 +1068,14 @@ body:has(dialog[open]) {
 
 
 .case-notes {max-width:72ch;margin:24px 0;line-height:1.8;white-space:pre-line}
+
+.locale-switch .cv-link { white-space: nowrap; color: var(--ink); font-weight: 600; }
+#publications { margin-top: 36px; scroll-margin-top: 98px; }
+.paper { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); line-height: 1.5; font-size: 15px; }
+.paper small { display: block; margin-top: 5px; color: var(--muted); }
+.paper:hover span { color: #96beff; }
+.model-stage { position: relative; }
+.helmet-loading { position: absolute; inset: 0; display: grid; place-content: center; pointer-events: none; }
+.helmet-loading svg { animation: helmet-spin 1.8s linear infinite; }
+@keyframes helmet-spin { to { transform: rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .helmet-loading svg { animation: none; } }

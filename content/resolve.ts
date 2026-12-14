@@ -74,6 +74,7 @@ type Settings = Partial<Record<(typeof editableFields)[number], Bilingual>> & {
   aboutParagraphs?: Bilingual;
   resumeUrl?: string;
   contactUrl?: string;
+  papers?: HomeCopy["papers"];
   journey?: CvEntry[];
   education?: CvEntry[];
 };
@@ -144,6 +145,7 @@ function homepage(locale: Locale, settings: Settings | null): HomeCopy {
   if (!settings) return home;
   for (const field of editableFields)
     home[field] = settings[field]?.[locale] ?? home[field];
+  home.papers = settings.papers;
   home.resumeUrl = settings.resumeUrl ?? personalLinks.resumeUrl;
   home.contactUrl = settings.contactUrl ?? personalLinks.contactUrl;
   home.aboutBody =

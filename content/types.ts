@@ -4,7 +4,7 @@ export const locales = ["en", "zh"] as const;
 export type Locale = (typeof locales)[number];
 export const isLocale = (value: string): value is Locale => locales.some((locale) => locale === value);
 
-export const sectionIds = ["hero", "credentials", "work", "about", "resume", "publications", "contact"] as const;
+export const sectionIds = ["hero", "credentials", "work", "resume", "about", "contact"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 type Widen<T> = T extends string ? string : T extends readonly unknown[]
@@ -14,6 +14,7 @@ type LocalCopy = Omit<typeof copy.en, "projects" | "aboutBody" | "journey" | "ed
 export type HomeCopy = { -readonly [K in keyof LocalCopy]: Widen<LocalCopy[K]> } & {
   aboutBody: readonly string[];
   education: readonly (readonly [string, string, string])[];
+  papers?: { title: string; journal: string; url: string }[];
   journey: readonly (readonly [string, string, string])[];
   resumeUrl?: string;
   contactUrl?: string;

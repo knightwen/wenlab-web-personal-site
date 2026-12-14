@@ -13,6 +13,7 @@ export default function ModelGallery({
   models: readonly Model[];
   cameraOrbit?: string;
 }) {
+  const [status, setStatus] = useState<Record<string, "loaded" | "error">>({});
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   useEffect(() => {
@@ -35,11 +36,29 @@ export default function ModelGallery({
     <div className="model-gallery">
       {models.map(([src, zh, en, noteZh, noteEn]) => (
         <figure key={src}>
-          {failed ? (
+          {failed || status[src] === "error" ? (
             <p>{english ? "Viewer could not load." : "查看器加载失败。"}</p>
           ) : (
             <div className={`model-stage${expanded === src ? " model-stage-expanded" : ""}`}>
+              {!status[src] && <div className="helmet-loading" role="status" aria-label={english ? "Loading model" : "正在加载模型"}>
+                <svg width="52" height="42" viewBox="-38 -35 76 46" fill="#E5354B" aria-hidden="true">
+                  <path d="M-24 0Q-24-18-7-23L-6-26Q-6-28-3-28H4Q7-28 7-25V-23Q24-19 24 0Z"/>
+                  <rect x="-34" y="-4" width="62" height="8" rx="4"/>
+                </svg>
+              </div>}
               {createElement("model-viewer", {
+                ref: (el: HTMLElement | null) => {
+                  if (!el) return;
+                  const loaded = () => setStatus(prev => ({...prev, [src]: "loaded"}));
+                  const error = () => setStatus(prev => ({...prev, [src]: "error"}));
+                  if ("loaded" in el && el.loaded && !status[src]) loaded();
+                  el.addEventListener("load", loaded);
+                  el.addEventListener("error", error);
+                  return () => {
+                    el.removeEventListener("load", loaded);
+                    el.removeEventListener("error", error);
+                  };
+                },
                 src,
                 alt: english ? en : zh,
                 "camera-controls": true,

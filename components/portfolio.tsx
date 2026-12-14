@@ -19,22 +19,25 @@ import {
   type Presentation,
   type SectionId,
 } from "@/content/types";
+import research from "@/content/research.json";
 const navigation = [
   ["home", "首页", "Home"],
   ["work", "工程与计算", "Work"],
   ["about", "个人经历", "Experience"],
-  ["publications", "学术成果", "Publications"],
+
   ["resume", "专业技能", "Skills"],
   ["contact", "联系我", "Contact"],
 ] as const;
 
 function Header({
+  resumeUrl,
   en,
   profile,
   sections,
 }: {
   en: boolean;
   profile?: string;
+  resumeUrl?: string;
   sections: SectionId[];
 }) {
   const nav = [navigation[0], ...sections.flatMap((key) =>
@@ -99,6 +102,7 @@ function Header({
           ))}
         </nav>
         <div className="locale-switch">
+          {resumeUrl && <a className="cv-link" href={resumeUrl} download aria-label={en ? "Download CV" : "下载简历"}>CV ↓</a>}
           {(["zh", "en"] as const).map((locale) => (
             <a
               key={locale}
@@ -219,7 +223,7 @@ export function Portfolio({
   }, [en]);
   return (
     <main id="home" lang={en ? "en" : "zh-CN"}>
-      <Header en={en} profile={profile} sections={sections} />
+      <Header resumeUrl={home.resumeUrl} en={en} profile={profile} sections={sections} />
       {sections.map((section) => {
         switch (section) {
           case "hero":
@@ -447,70 +451,19 @@ export function Portfolio({
                         </li>
                       ))}
                     </ul>
+                    <div id="publications">
+                      <h3>{en ? "Selected publications" : "代表论文"}</h3>
+                      {(home.papers ?? research.papers).map(paper => (
+                        <a className="paper" href={paper.url} target="_blank" rel="noreferrer" key={paper.url}>
+                          <span>{paper.title} ↗</span>
+                          <small>W. Zhou et al. · {paper.journal}</small>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </section>
             );
-          case "publications":
-            return (
-              <section
-                key={section}
-                className="section shell"
-                id="publications"
-              >
-                <h2>{en ? "Publications" : "学术成果"}</h2>
-                <div className="research">
-                  <article>
-                    <small>
-                      {en
-                        ? "Doctoral research · Curtin University"
-                        : "博士研究 · 科廷大学"}
-                    </small>
-                    <h3>
-                      {en
-                        ? "Seismic vibration control in high-rise buildings"
-                        : "高层建筑地震振动控制"}
-                    </h3>
-                    <p>
-                      {en
-                        ? "My research examines how local resonators in a building’s basement can reduce vibration during earthquakes."
-                        : "研究如何利用地下结构中的局部共振装置，减小高层建筑在地震作用下的振动。"}
-                    </p>
-                  </article>
-                  <article>
-                    <small>
-                      {en
-                        ? "Master’s research · Southwest Jiaotong University"
-                        : "硕士研究 · 西南交通大学"}
-                    </small>
-                    <h3>
-                      {en
-                        ? "Seismic performance of a steel truss arch during construction"
-                        : "钢桁拱桥施工阶段抗震性能"}
-                    </h3>
-                    <p>
-                      {en
-                        ? "My thesis examined the seismic behaviour of a long-span arch bridge as its structural system changed during construction."
-                        : "以大跨度钢桁拱桥为研究对象，分析施工过程中结构体系变化对桥梁抗震性能的影响。"}
-                    </p>
-                  </article>
-                </div>
-                <a
-                  className="inline-link"
-                  href={
-                    "mailto:" +
-                    email +
-                    "?subject=" +
-                    encodeURIComponent(
-                      en ? "Research publications" : "论文交流",
-                    )
-                  }
-                >
-                  {en ? "Enquire about publications" : "邮件交流论文"} ↗
-                </a>
-              </section>
-            );
-
           case "resume":
             return (
               <section key={section} className="section shell" id="resume">

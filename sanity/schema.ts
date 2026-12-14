@@ -38,6 +38,14 @@ const site = defineType({
       description: "Select the profile shown at /en and /zh. Other profiles keep their own URLs.",
     }),
     ...localFields.map(([name, title, type]) => defineField({ name, title, type })),
+    defineField({
+      name: "papers", title: "Selected publications", type: "array",
+      of: [defineArrayMember({ type: "object", name: "paper", fields: [
+        defineField({name: "title", type: "string", validation: r => r.required()}),
+        defineField({name: "journal", type: "string", validation: r => r.required()}),
+        defineField({name: "url", type: "url", validation: r => r.required().uri({scheme:["https"]})}),
+      ] })],
+    }),
     ...(["journey", "education"] as const).map((name) => defineField({
       name, title: name === "journey" ? "Experience timeline" : "Education", type: "array",
       of: [defineArrayMember({ type: "object", fields: [

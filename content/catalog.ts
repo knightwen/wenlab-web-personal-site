@@ -1,3 +1,4 @@
+import research from "./research.json";
 export type Locale = "zh" | "en";
 export type Translation = readonly [zh: string, en: string];
 
@@ -74,7 +75,7 @@ export const roles = [
     date: "2026.05",
     org: "WML",
     role: ["结构工程师 · Graduate Structural Engineer", "Graduate Structural Engineer"],
-    description: [],
+    description: [[research.wml.zh,research.wml.en]],
   },
   {
     date: "2025.02",
