@@ -39,8 +39,8 @@ export const spaceGassModels = [
 ] as const;
 export const intros = {
   "finite-elements": [
-    "在桥梁与工业钢结构的有限元分析中，我关注如何合理地简化实际结构，选取适当的单元类型，模拟构件连接与边界条件，并结合施工阶段和荷载工况，分析结构的力学响应。",
-    "When modelling bridges and industrial steelwork, I choose which details to simplify, how to represent connections and supports, and which elements to use. I then study how the structure responds to construction stages and load cases.",
+    "在桥梁与工业钢结构分析中，我独立完成有限元建模和加载。建立模型时，我会判断哪些细节可以简化，如何表示连接与支承，以及各施工阶段应施加哪些荷载。进入后处理阶段后，我与高级工程师讨论结构响应和分析结果。",
+    "I build and load finite element models for bridges and industrial steelwork. I decide which details to simplify, how to represent connections and supports, and which loads apply at each construction stage. During post-processing, I discuss the structural response with senior engineers.",
   ],
   "structural-dynamics": [
     "从多自由度系统的运动方程出发，用 MATLAB 和 Python 计算结构在外部激励下的位移与速度。",

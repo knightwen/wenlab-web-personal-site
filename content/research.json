@@ -22,7 +22,15 @@
     }
   ],
   "wml": {
-    "en": "I build the initial finite element models for most projects. Senior engineers review and refine them.\nI developed WML Projects Summary, a Python pipeline that organises historical records, archives files and maps project locations in Google Earth. I also track current projects and develop scheduling tools for the department.\nI prepare calculation sheets and inspection reports and develop tools to automate recurring tasks.",
-    "zh": "负责大部分项目的初步有限元建模，由资深工程师校核并完善模型。\n开发 WML Projects Summary，用 Python 自动整理历史项目记录、归档文件并在 Google Earth 中展示项目位置。同时跟踪部门在建项目进度，开发排班工具。\n编制和整理计算书与现场检查报告，开发工具自动处理重复性工作。"
+    "en": "I independently build finite element models and apply loads for the projects I work on. During post-processing, I discuss the results with senior or principal engineers.\nI prepare calculation sheets and inspection reports, carry out bolt and anchor checks, and develop tools to automate recurring tasks.\nI built WML Projects Summary, a Python tool that organises historical project records, archives files and maps sites in Google Earth. I also track project progress and develop scheduling tools for the department.",
+    "zh": "在负责的项目中，我独立完成有限元建模和荷载施加，在后处理阶段与高级工程师或主任工程师（Principal Engineer）讨论分析结果。\n编制计算书与现场检查报告，参与螺栓和锚固验算，并开发工具自动处理重复性工作。\n开发 WML Projects Summary，用 Python 整理历史项目记录、归档文件并在 Google Earth 中展示项目位置。同时跟踪部门项目进度，开发排班工具。"
+  },
+  "standards": {
+    "en": "I use the AS/NZS 1170 series to define structural loads. I have also worked with selected provisions of AS 4100, AS 3600, AS/NZS 4600, AS 4678 and AS 5216. Practical examples include bolt and anchor checks.",
+    "zh": "熟悉并在项目中使用 AS/NZS 1170 系列规范确定结构荷载。接触过 AS 4100、AS 3600、AS/NZS 4600、AS 4678 和 AS 5216，并在部分工作中应用相关条文，包括螺栓与锚固验算。"
+  },
+  "intro": {
+    "en": "I’m a structural engineer in Perth specialising in finite element analysis and structural dynamics. I model industrial structures, study how buildings respond to earthquakes and develop engineering software for calculations, inspections and project management.",
+    "zh": "我在珀斯从事结构工程工作，专注于有限元分析与结构动力学。我为工业结构建立分析模型，研究建筑物在地震作用下的响应，也开发用于工程计算、现场巡检和项目管理的软件。"
   }
 }

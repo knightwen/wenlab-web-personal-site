@@ -1,3 +1,4 @@
+import research from "./research.json";
 import { copy } from "./copy";
 import {
   sectionIds,
@@ -169,9 +170,8 @@ export function localHome(locale: Locale) {
     ...copy[locale],
     ...personalLinks,
     headline: topics.map((t) => t[l]).join(" · "),
-    intro: l
-      ? "I specialise in finite element analysis and structural dynamics. Drawing on my engineering experience, I independently develop calculation tools, project management systems and 3D visualisation applications."
-      : "我专注于有限元仿真与结构动力分析，并结合工程实践，独立开发工程计算工具、管理系统与三维可视化应用。",
+    intro: research.intro[locale],
+    standards: research.standards[locale],
     workTitle: l ? "Engineering & Computation" : "工程与计算",
     aboutTitle: l ? "Experience" : "个人经历",
     resumeTitle: l ? "Technical Skills" : "专业技能",

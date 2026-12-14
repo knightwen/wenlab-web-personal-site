@@ -64,8 +64,8 @@ test("root defaults to English and honors stored and explicit language choices",
 
 test("both homepages render on the server with anchors, logo and language metadata", async () => {
   for (const [locale, language, heading] of [
-    ["en", "en", /I specialise in finite element analysis/],
-    ["zh", "zh-CN", /我专注于有限元仿真/],
+    ["en", "en", /specialising in finite element analysis/],
+    ["zh", "zh-CN", /专注于有限元分析/],
   ]) {
     const page = await html("/" + locale);
     assert.match(page, new RegExp(`<html lang="${language}"`));

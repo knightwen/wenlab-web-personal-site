@@ -494,6 +494,10 @@ export function Portfolio({
                     </div>
                   </div>
                 ))}
+                <div className="skill-row">
+                  <h3><small>04</small>{en ? "Australian Standards" : "澳大利亚工程规范"}</h3>
+                  <div><p>{home.standards}</p></div>
+                </div>
               </section>
             );
           case "contact":

@@ -14,6 +14,7 @@ const localizedText = defineType({
 });
 
 const localFields = [
+  ["standards", "Australian standards and checks", "bilingualText"],
   ["headline", "Homepage headline", "bilingual"],
   ["intro", "Introduction", "bilingualText"],
   ["workTitle", "Projects heading", "bilingual"],

@@ -50,6 +50,7 @@ type DocumentProfile = {
 };
 
 const editableFields = [
+  "standards",
   "headline",
   "intro",
   "workTitle",

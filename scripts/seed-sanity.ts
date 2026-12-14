@@ -98,6 +98,7 @@ documents.push({
       ] as const
     ).map((key) => [key, bilingual(copy.en[key], copy.zh[key])]),
   ),
+  standards: bilingual(copy.en.standards, copy.zh.standards),
   journey: entries("journey"),
   education: entries("education"),
   _type: "portfolioSettings",

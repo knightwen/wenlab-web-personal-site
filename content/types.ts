@@ -12,6 +12,7 @@ type Widen<T> = T extends string ? string : T extends readonly unknown[]
 
 type LocalCopy = Omit<typeof copy.en, "projects" | "aboutBody" | "journey" | "education">;
 export type HomeCopy = { -readonly [K in keyof LocalCopy]: Widen<LocalCopy[K]> } & {
+  standards: string;
   aboutBody: readonly string[];
   education: readonly (readonly [string, string, string])[];
   papers?: { title: string; journal: string; url: string }[];
